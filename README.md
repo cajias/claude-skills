@@ -13,6 +13,30 @@ Skills are reusable prompts and workflows that enable Claude to perform complex,
 
 ## Available Skills
 
+### [Natural Writing](./skills/natural-writing/)
+
+Detect and fix AI writing patterns to restore natural, human voice based on Wikipedia's "Signs of AI Writing" guidelines:
+- Detects 8 categories of AI writing patterns (red flag words, formal transitions, generic content, etc.)
+- Provides severity ratings and detailed analysis
+- Rewrites content to sound natural while preserving technical accuracy
+- Validates with read-aloud test
+- Comprehensive 800-line procedure with quick reference guide
+- 26KB of detailed patterns, examples, and rewriting principles
+
+**Usage**: "Review [file] for signs of AI writing", "Make [file] sound more natural", "Humanize [file]"
+
+### [Notion Upload](./skills/notion-upload/)
+
+Upload markdown files to Notion with proper formatting using the official Notion MCP server:
+- Automatic Mermaid diagram embedding as native code blocks
+- Concurrent processing with per-file error isolation
+- Full markdown conversion (headers, lists, code blocks, tables, links)
+- Handles single files, multiple files, or glob patterns
+- Smart title extraction and content validation
+- Comprehensive error handling with retry strategies
+
+**Prerequisites**: Requires `@notionhq/notion-mcp-server` configured in Claude Code
+
 ### [GitHub Issue Grooming](./skills/github-issue-grooming/)
 
 Automate GitHub issue management workflows including:
