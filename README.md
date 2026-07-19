@@ -15,6 +15,29 @@ Method sources: [Weco AIDE² report](https://www.weco.ai/blog/first-evidence-of-
 [4-level RSI ladder](https://www.weco.ai/blog/4-levels-of-recursive-self-improvement),
 [explainx summary](https://explainx.ai/blog/weco-aide2-recursive-self-improvement-rsi-ladder-july-2026).
 
+## Install
+
+Three distribution formats are supported from this one repo.
+
+**Claude Code plugin**
+
+```text
+/plugin marketplace add cajias/rsi-loop
+/plugin install rsi-loop@agent-skills
+```
+
+**Vercel skills.sh**
+
+```text
+npx skills add cajias/rsi-loop
+```
+
+**APM**
+
+```text
+apm install cajias/rsi-loop
+```
+
 ## Commands
 
 Shipped:

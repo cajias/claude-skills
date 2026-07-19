@@ -1,0 +1,19 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "cajias",
+    "url": "https://cajias.io"
+  },
+  "metadata": {
+    "homepage": "https://github.com/cajias/rsi-loop"
+  },
+  "plugins": [
+    {
+      "name": "rsi-loop",
+      "description": "AIDE2-style recursive self-improvement loop for Claude Code. Bi-level optimization where an outer-loop agent iteratively rewrites an inner tree-search research agent, selected on private held-out scores under a fixed budget.",
+      "version": "0.0.1",
+      "tags": ["rsi", "self-improvement", "bi-level-optimization", "workflow", "evals"],
+      "source": "./"
+    }
+  ]
+}

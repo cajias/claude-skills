@@ -1,6 +1,6 @@
 ---
 name: rsi-loop
-description: "AIDE²-style recursive self-improvement outer loop: propose a rewrite of the inner research agent, evaluate it on a task battery under a fixed budget, and keep it only if it beats the incumbent on private held-out scores. Use when the user wants to run or understand an rsi-loop outer step, or invokes /rsi:init, /rsi:step, or /rsi:run. See docs/PLAN.md."
+description: "AIDE2-style recursive self-improvement outer loop: propose a rewrite of the inner research agent, evaluate it on a task battery under a fixed budget, and keep it only if it beats the incumbent on private held-out scores. Use when the user wants to run or understand an rsi-loop outer step, or invokes /rsi:init, /rsi:step, or /rsi:run. See docs/PLAN.md."
 ---
 
 # rsi-loop

@@ -26,7 +26,7 @@ experiment and proceed to M3. Do not launch any arm without the user's choice.
 
 1. `RUN=<scratchpad>/rsi-runs/run-001 && mkdir -p $RUN/generations $RUN/eval`
 2. Copy `docs/experiments/run-001/{gen-001,gen-002,gen-003}` into `$RUN/generations/`,
-   plus `plugins/rsi-loop/baseline/gen-000` as `$RUN/generations/gen-000`.
+   plus `baseline/gen-000` as `$RUN/generations/gen-000`.
 3. Copy `docs/experiments/run-001/ledger.jsonl` to `$RUN/ledger.jsonl`;
    `run-state.json` has the incumbent (gen-002) and next step number (4) —
    write `$RUN/best.txt` and `$RUN/tasks.txt` from it.

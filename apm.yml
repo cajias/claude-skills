@@ -1,0 +1,5 @@
+name: rsi-loop
+version: 0.0.1
+description: AIDE2-style recursive self-improvement loop for Claude Code - an outer-loop agent rewrites an inner tree-search research agent, selected on private held-out scores under a fixed budget.
+author: cajias
+license: MIT

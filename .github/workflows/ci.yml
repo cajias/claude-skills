@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Test rsi-loop plugin
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Deny-private firewall behavioral tests
+        run: bash tests/test-deny-hook.sh
+
+      - name: Scorer self-check
+        run: bash tests/test-scorer.sh
+
+      - name: Harness integrity guard
+        run: bash tests/test-integrity.sh

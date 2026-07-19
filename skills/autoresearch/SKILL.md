@@ -1,6 +1,6 @@
 ---
 name: autoresearch
-description: "Standalone AIDE-style autoresearch agent: tree-search over candidate solutions (draft/debug/improve operators) for any task directory with a task.md and score.py — ML engineering, heuristic optimization, or harness engineering. Runs the current best generation evolved by the rsi-loop outer loop (falling back to baseline/gen-000). Use when the user wants to solve an optimization task by iterative search, or invokes /rsi:autoresearch."
+description: "Standalone AIDE-style autoresearch agent: tree-search over candidate solutions (draft/debug/improve operators) for any task directory with a task.md and score.py - ML engineering, heuristic optimization, or harness engineering. Runs the current best generation evolved by the rsi-loop outer loop (falling back to baseline/gen-000). Use when the user wants to solve an optimization task by iterative search, or invokes /rsi:autoresearch."
 ---
 
 # autoresearch

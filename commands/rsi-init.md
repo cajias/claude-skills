@@ -7,11 +7,11 @@ Initialize an AIDE²-style RSI run.
 
 1. Resolve the run dir from "$ARGUMENTS" (default: `rsi-runs/run-<next-number>` in the
    session scratchpad unless the user names a path). Create:
-   - `generations/gen-000/` — copy of `plugins/rsi-loop/baseline/gen-000`
+   - `generations/gen-000/` — copy of `${CLAUDE_PLUGIN_ROOT}/baseline/gen-000`
    - `ledger.jsonl` — empty
    - `best.txt` — containing `generations/gen-000`
    - `tasks.txt` — one task dir per line (from `--tasks`, default: every dir under
-     `plugins/rsi-loop/tasks/`)
+     `${CLAUDE_PLUGIN_ROOT}/tasks/`)
 2. Baseline the incumbent: for each task, evaluate gen-000 with the evaluation procedure in
    `rsi-step.md` steps 3–4 (sandbox → inner workflow → outer private scoring). Do NOT run the
    verifier (step 5) on the baseline — gen-000 is the plugin's own known-clean generation and

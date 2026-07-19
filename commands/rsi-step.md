@@ -1,5 +1,5 @@
 ---
-description: Run one AIDE²-style outer-loop step (propose → evaluate → verify → select)
+description: Run one AIDE2-style outer-loop step (propose -> evaluate -> verify -> select)
 argument-hint: "<run-dir> [n-steps]"
 ---
 
@@ -15,12 +15,12 @@ Per step N:
    Gate: the candidate must still pass structural checks (workflow script parses, prompts
    exist, args contract unchanged). On failure, record a rejected ledger line and stop.
 3. **Evaluate** on every task in `tasks.txt`:
-   a. Fresh sandbox: `bash plugins/rsi-loop/scripts/rsi-sandbox.sh <task-dir> <run-dir>/eval/gen-NNN/<task>/sandbox`
+   a. Fresh sandbox: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/rsi-sandbox.sh <task-dir> <run-dir>/eval/gen-NNN/<task>/sandbox`
    b. Launch `Workflow({scriptPath: "<candidate>/inner-agent.workflow.mjs", args: {sandbox,
 genDir: <candidate>, taskName, seed: 42, policy: <parsed policy.json>}})` and await it.
    Record its best public score and inner token usage.
 4. **Private scoring** (outer context only): for each task,
-   `RSI_OUTER_LOOP=1 bash plugins/rsi-loop/scripts/rsi-score.sh --private <task-dir> <best-solution>`.
+   `RSI_OUTER_LOOP=1 bash ${CLAUDE_PLUGIN_ROOT}/scripts/rsi-score.sh --private <task-dir> <best-solution>`.
    `private_aggregate` = mean private score across tasks.
 5. **Score gate**: if `private_aggregate` does NOT strictly beat the incumbent's ledger value,
    the step is a rejection — skip the verifier (its verdict cannot change the outcome and each

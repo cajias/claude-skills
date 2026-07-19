@@ -1,0 +1,4 @@
+node_modules
+# Frozen RSI experiment evidence - verbatim proposer-generated run artifacts,
+# preserved as-is (see .prettierignore). Not authored docs; not linted.
+docs/experiments/run-001/

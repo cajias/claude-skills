@@ -120,7 +120,7 @@ Two fidelity compromises, called out explicitly:
 ## 3. Plugin architecture
 
 ```text
-plugins/rsi-loop/
+rsi-loop/
 ├── .claude-plugin/plugin.json
 ├── README.md
 ├── docs/
