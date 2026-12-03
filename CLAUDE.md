@@ -22,13 +22,13 @@ Claude Code plugin/skill marketplace. Editing here triggers automation — read 
 
 Three sibling trees validated by DIFFERENT mechanisms — don't conflate them:
 
-- `plugins/*/` (19) — installable plugins, each with `.claude-plugin/plugin.json`. All 19 are registered
+- `plugins/*/` — installable plugins, each with `.claude-plugin/plugin.json`. All of them are registered
   in `.claude-plugin/marketplace.json` via `./plugins/<name>` sources. plugin.json `version` is
   source-of-truth; marketplace.json must match it or `validate.sh` fails. Plugins on disk but absent from
   marketplace.json are treated as intentionally hidden (allowed).
-- `skills/*/` (37) — standalone skills (each needs `SKILL.md` + `README.md`); enforced by CI's "required
+- `skills/*/` — standalone skills (each needs `SKILL.md` + `README.md`); enforced by CI's "required
   skill files" step and `validate.sh`.
-- `agents/*.md` (5) — standalone agent defs; frontmatter needs `name`/`description`/`model` (model ∈ `sonnet|haiku|opus`).
+- `agents/*.md` — standalone agent defs; frontmatter needs `name`/`description`/`model` (model ∈ `sonnet|haiku|opus`).
 
 ## Auto-formatting on every edit
 
