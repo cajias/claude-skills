@@ -98,7 +98,7 @@ const GOAL_STOP_GATE =
   "available-skills listing (the only one it can read), so its presence could not be " +
   "confirmed in advance: always emit the /goal block, and tell the user it is " +
   "a built-in whose presence could not be confirmed, so if their session " +
-  "rejects it they paste only the /clear and /autoresearch blocks — never " +
+  "rejects it they paste only the /clear block and the plain STEP 3 prompt — never " +
   "silently drop it";
 // Hard cap on adversarial rounds. Two consecutive dry rounds stop earlier.
 const MAX_ROUNDS = config.maxRounds || 4;

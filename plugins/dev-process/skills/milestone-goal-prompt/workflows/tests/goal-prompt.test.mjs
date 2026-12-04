@@ -450,7 +450,7 @@ test("a directive missing the milestone exit-test row is flagged and revised", a
 // the reviser like any other blocking gap.
 test("a printed output missing the /goal block is flagged and revised", async () => {
   const finding = {
-    summary: "printed sequence has no /goal block, only /clear + /autoresearch",
+    summary: "printed sequence has no /goal block, only /clear + the plain prompt",
     severity: "blocking",
     fix: "emit /goal between them, conditioned on the named exit test running green",
   };
@@ -565,5 +565,30 @@ test("both prompt sites carry the memory-consolidation close-out", async () => {
         `${label} prompt must carry "${required}"`,
       );
     }
+  }
+});
+
+// STEP 3 is a plain prompt: it carries the directive fields but no slash command,
+// so it survives the autoresearch plugin being uninstalled.
+test("SKILL.md STEP 3 is a plain prompt with the directive fields and no /autoresearch", async () => {
+  const skill = await readFile(path.join(HERE, "..", "..", "SKILL.md"), "utf8");
+  const step3 = skill.slice(skill.indexOf("STEP 3 — paste this:"));
+  const line = step3.split("\n")[1];
+  for (const f of ["Goal:", "Scope:", "Metric:", "Verify:", "Iterations:"]) {
+    assert.ok(line.includes(f), `STEP 3 line missing ${f}`);
+  }
+  assert.ok(!line.startsWith("/"), "STEP 3 must not start with a slash command");
+  assert.ok(!/autoresearch/i.test(skill), "SKILL.md must not mention autoresearch");
+});
+
+test("workflow prompts never tell the user to paste an /autoresearch block", async () => {
+  const { agentCalls } = await runWorkflow({
+    scriptPath: SCRIPT,
+    args: baseArgs,
+    mockAgent: router(),
+  });
+  assert.ok(agentCalls.length > 0);
+  for (const c of agentCalls) {
+    assert.ok(!/autoresearch/i.test(c.prompt), `prompt for ${c.opts && c.opts.label}`);
   }
 });
