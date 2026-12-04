@@ -497,6 +497,7 @@ test("both prompt sites carry the /goal stop-gate", async () => {
       "always emit the /goal block",
       "could not be confirmed",
       "never silently drop it",
+      "the /clear block and the plain STEP 3 prompt",
     ]) {
       assert.ok(
         prompt.includes(required),
@@ -577,6 +578,8 @@ test("SKILL.md STEP 3 is a plain prompt with the directive fields and no /autore
   for (const f of ["Goal:", "Scope:", "Metric:", "Verify:", "Iterations:"]) {
     assert.ok(line.includes(f), `STEP 3 line missing ${f}`);
   }
+  // With no plugin driving the loop, /goal plus the trailing ultracode keyword is what iterates.
+  assert.match(line, /Iterations: \d+ ultracode\s*$/, "STEP 3 must end with ultracode");
   assert.ok(!line.startsWith("/"), "STEP 3 must not start with a slash command");
   assert.ok(!/autoresearch/i.test(skill), "SKILL.md must not mention autoresearch");
 });
