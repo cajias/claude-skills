@@ -1,12 +1,12 @@
 ---
 name: milestone-goal-prompt
-description: Research a GitHub/GitLab milestone's open issues in order to PRINT a copy-paste autonomous-loop prompt that drives the milestone to completion — BDD scenarios, adversarial gap-checking, a per-iteration Definition-of-Done gate (build, tests, zero lint, /code-review, /security-review, /ponytail:ponytail all cleared), specialized-agent selection, model tier scaled to complexity, and a root-cause→hardening loop closed out each iteration by /claude-code-setup:claude-automation-recommender. Use whenever the user says "generate a goal prompt", "goal-driven prompt", "milestone loop prompt", "prompt to finish/complete the milestone", "clear-and-paste prompt for milestone N", "make me a prompt to drive /autoresearch", or wants a ready-to-paste block that completes a milestone's remaining issues. The deliverable is the prompt itself, not a summary. NOT for executing the work (it only GENERATES and PRINTS the prompt — the loop does it), NOT for summarizing or listing issues, and NOT for a one-off issue fix.
+description: Research a GitHub/GitLab milestone's open issues in order to PRINT a copy-paste autonomous-loop prompt that drives the milestone to completion — BDD scenarios, adversarial gap-checking, a per-iteration Definition-of-Done gate (build, tests, zero lint, /code-review, /security-review, /ponytail:ponytail all cleared), specialized-agent selection, model tier scaled to complexity, and a root-cause→hardening loop closed out each iteration by /claude-code-setup:claude-automation-recommender. Use whenever the user says "generate a goal prompt", "goal-driven prompt", "milestone loop prompt", "prompt to finish/complete the milestone", "clear-and-paste prompt for milestone N", "make me a prompt to drive the loop", or wants a ready-to-paste block that completes a milestone's remaining issues. The deliverable is the prompt itself, not a summary. NOT for executing the work (it only GENERATES and PRINTS the prompt — the loop does it), NOT for summarizing or listing issues, and NOT for a one-off issue fix.
 ---
 
 # Milestone Goal Prompt
 
 Turn a milestone into a single, tight, copy-paste block that drives an autonomous loop
-(`/autoresearch:autoresearch … ultracode`) through every remaining issue — behavior-first,
+(a plain `Goal: … Scope: … Metric: … Verify: … Iterations: 30 ultracode` prompt) through every remaining issue — behavior-first,
 adversarially gap-checked, and gated so it can't advance on a half-finished issue.
 
 The value here is that the user stops hand-writing these prompts. You do the research
@@ -20,7 +20,7 @@ and you never write it to a file.
 
 Trigger on: "generate a goal prompt", "goal-driven prompt", "milestone loop prompt",
 "prompt to finish the milestone", "clear-and-paste prompt for milestone N", "drive
-/autoresearch to complete …". The user wants a prompt, not the work done — this skill
+the loop to complete …". The user wants a prompt, not the work done — this skill
 produces the prompt and stops.
 
 Do **not** use it to execute a milestone (that's what the emitted loop does), or for a
@@ -146,7 +146,7 @@ Work through these in order. Steps 1–6 are research; step 7 is synthesis; step
    the whole milestone at the end, and for the complete goal at large, before anything is declared
    done. These are DEFAULT criteria on top of each issue's intent — never skipped to move faster.
 
-8. **Assemble the autoresearch line.** `Goal:` = the directive; `Scope:` = the globs the milestone
+8. **Assemble the STEP 3 prompt line.** `Goal:` = the directive; `Scope:` = the globs the milestone
    actually touches, in this repo's own source layout; `Metric:` = a short honest label naming what
    goes green; `Verify:` = the end-to-end command from step 5; `Iterations:` ≈ 30; append
    `ultracode` so each iteration may fan out Workflows for the adversarial pass.
@@ -270,7 +270,7 @@ STEP 2 — paste this, press enter:
 /goal <one sentence: the milestone's named exit behavior test runs green AND every issue has cleared the Definition-of-Done gate>
 
 STEP 3 — paste this:
-/autoresearch:autoresearch Goal: <directive …> Scope: <globs> Metric: <label> Verify: <cmd> Iterations: 30 ultracode
+Goal: <directive …> Scope: <globs> Metric: <label> Verify: <cmd> Iterations: 30 ultracode
 ```
 
 ## Hard rules
@@ -278,7 +278,7 @@ STEP 3 — paste this:
 - **Never run the loop or clear the context yourself** — you can't drive the REPL, and the user
   wants to review the block before pasting. Print and stop.
 - **`/clear` is always its own block**, above the command.
-- **Always three blocks, in this order:** `/clear`, then `/goal`, then the `/autoresearch` line.
+- **Always three blocks, in this order:** `/clear`, then `/goal`, then the plain STEP 3 prompt (no slash command).
   Never pre-check whether `/goal` exists — a built-in's absence is not discoverable from any
   listing the session can read. The printed note tells the user to fall back to two blocks if
   their own session rejects `/goal`, so the stop-gate can never go missing unnoticed.
@@ -317,5 +317,5 @@ watcher drain-until-quiet, byte-bounded collections, `pub(crate)`) and its opera
 BDD + adversarial + DoD-gate + agent-policy + root-cause method, set `Scope:` to that repo's layout
 (`tests/e2e-tests/**,crates/**,plugins/**`) and `Metric:` to "passing wire tests". Then print the
 three blocks: `/clear` alone; then `/goal not done until the local wire round-trip test runs green
-and every issue has cleared the Definition-of-Done gate`; then the `/autoresearch:autoresearch …
-ultracode` line. Then stop.
+and every issue has cleared the Definition-of-Done gate`; then the plain `Goal: … Scope: … Metric: … Verify: … Iterations: 30
+ultracode` prompt. Then stop.
